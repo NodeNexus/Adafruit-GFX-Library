@@ -279,8 +279,10 @@ void Adafruit_GFX::endWrite() {}
 /**************************************************************************/
 void Adafruit_GFX::drawFastVLine(int16_t x, int16_t y, int16_t h,
                                  uint16_t color) {
+  if (h == 0)
+    return;
   startWrite();
-  writeLine(x, y, x, y + h - 1, color);
+  writeLine(x, y, x, y + h + (h < 0 ? 1 : -1), color);
   endWrite();
 }
 
@@ -296,8 +298,10 @@ void Adafruit_GFX::drawFastVLine(int16_t x, int16_t y, int16_t h,
 /**************************************************************************/
 void Adafruit_GFX::drawFastHLine(int16_t x, int16_t y, int16_t w,
                                  uint16_t color) {
+  if (w == 0)
+    return;
   startWrite();
-  writeLine(x, y, x + w - 1, y, color);
+  writeLine(x, y, x + w + (w < 0 ? 1 : -1), y, color);
   endWrite();
 }
 
